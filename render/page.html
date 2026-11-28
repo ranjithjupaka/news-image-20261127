@@ -6,13 +6,19 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 1024px; overflow: hidden; }
-  body { background: #eef0ee; font-family: Arial, Helvetica, sans-serif; color: #1c2321; }
+  body { background: #f4f1ea; font-family: Arial, Helvetica, sans-serif; color: #1a1f2b; }
 
   /* ---------- masthead ---------- */
-  .mast { background: #0d4a3f; color: #fff; text-align: center; padding: 9px 0 9px; height: 118px; }
-  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 1.1px; color: #f3c64b; }
-  .date { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 52px; line-height: 56px; letter-spacing: 1px; margin-top: 2px; }
-  .dek { font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #d9ece6; margin-top: 3px; }
+  .topbar { background: #14233c; color: #fff; height: 22px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .8px; }
+  .topbar span:last-child { color: #f3c64b; }
+  .date { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 70px; line-height: 72px; text-align: center; color: #14233c; margin-top: 4px; letter-spacing: -.5px; }
+  .dek { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 16.5px; color: #a61e2d; text-align: center; margin-top: 2px; }
+  .chips { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
+  .chip { color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .4px; padding: 2px 8px; border-radius: 9px; }
+  .timeline { margin: 6px 8px 0; background: #14233c; color: #fff; border-radius: 3px; height: 22px; display: flex; align-items: center; gap: 0; padding: 0 10px; font-size: 11.5px; white-space: nowrap; }
+  .timeline b.lab { background: #a61e2d; padding: 2px 6px; border-radius: 2px; margin-right: 10px; font-size: 10.5px; letter-spacing: .5px; }
+  .timeline .t { color: #f3c64b; font-weight: 700; margin-right: 5px; }
+  .timeline .dot { color: #6f7f9a; margin: 0 11px; }
 
   .wrap { padding: 0 8px; }
 
@@ -20,21 +26,25 @@
   .row { display: grid; gap: 7px; margin-top: 7px; }
   .row.big { grid-template-columns: repeat(4, 1fr); }
   .row.mid { grid-template-columns: repeat(6, 1fr); }
-  .card { background: #fff; border-radius: 3px; overflow: hidden; position: relative; }
+  .card { background: #fff; border-radius: 3px; overflow: hidden; position: relative; border: 1px solid #e2ddd2; }
   .art { display: block; width: 100%; }
-  .big .art { height: 92px; }
-  .mid .art { height: 66px; }
+  .big .art { height: 96px; }
+  .mid .art { height: 54px; }
   .num { position: absolute; top: 5px; left: 6px; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px; line-height: 20px; text-align: center; border: 2px solid #fff; }
   .mid .num { width: 20px; height: 20px; font-size: 11px; line-height: 16px; top: 4px; left: 4px; }
+  .how { position: absolute; right: 5px; font-size: 8.5px; font-weight: 700; letter-spacing: .5px; color: #fff; padding: 2px 4px; border-radius: 2px; }
+  .big .how { top: 79px; font-size: 9.5px; }
+  .mid .how { top: 39px; }
+  .how.o { background: #1f7a45; } .how.r { background: #2456b8; } .how.c { background: #c85b12; }
   .txt { padding: 5px 8px 6px; }
   .mid .txt { padding: 4px 6px 5px; }
-  .tag { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
-  .mid .tag { font-size: 9.5px; }
-  .hed { font-family: Georgia, serif; font-weight: 700; font-size: 19px; line-height: 21px; margin-top: 2px; }
+  .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .mid .tag { font-size: 9px; }
+  .hed { font-family: Georgia, serif; font-weight: 700; font-size: 18px; line-height: 20px; margin-top: 2px; }
   .mid .hed { font-size: 13.5px; line-height: 15.5px; margin-top: 1px; }
-  .sub { font-size: 12px; line-height: 14px; color: #3c4643; margin-top: 4px; }
-  .mid .sub { font-size: 10px; line-height: 12px; margin-top: 3px; color: #4a5451; }
-  .src { font-size: 10.5px; font-style: italic; color: #6b7471; margin-top: 3px; }
+  .sub { font-size: 11.5px; line-height: 13.5px; color: #3c4351; margin-top: 3px; }
+  .mid .sub { font-size: 10px; line-height: 12px; margin-top: 2px; color: #4a5160; }
+  .src { font-size: 10px; font-style: italic; color: #6b7280; margin-top: 3px; }
 
   /* region colours */
   .eu { color: #2456b8; } .eu.num, .bg-eu { background: #2456b8; }
@@ -46,34 +56,45 @@
   .card .num { color: #fff; }
 
   /* ---------- 17-40 list ---------- */
-  .bar { background: #0d4a3f; color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .6px; padding: 4px 10px; margin-top: 7px; border-radius: 3px 3px 0 0; }
+  .bar { background: #14233c; color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .6px; padding: 3px 10px; margin-top: 7px; border-radius: 3px 3px 0 0; }
   .bar b { color: #f3c64b; }
-  .list { background: #fff; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: column; grid-template-rows: repeat(8, 20px); padding: 5px 10px 5px; column-gap: 12px; }
-  .li { font-size: 12.5px; line-height: 20px; white-space: nowrap; overflow: hidden; }
-  .li i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; color: #fff; font-style: normal; font-weight: 700; font-size: 9px; line-height: 16px; text-align: center; vertical-align: 1px; margin-right: 4px; }
+  .list { background: #fff; border: 1px solid #e2ddd2; border-top: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: column; grid-template-rows: repeat(8, 17px); padding: 3px 10px; column-gap: 12px; }
+  .li { font-size: 12px; line-height: 17px; white-space: nowrap; overflow: hidden; }
+  .li i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; color: #fff; font-style: normal; font-weight: 700; font-size: 8.5px; line-height: 15px; text-align: center; vertical-align: 1px; margin-right: 4px; }
   .li em { font-style: normal; font-weight: 700; margin-right: 4px; }
+  .li s { text-decoration: none; font-size: 8.5px; font-weight: 700; color: #fff; background: #c85b12; padding: 0 3px; border-radius: 2px; margin-left: 3px; vertical-align: 1px; }
 
   /* ---------- bottom ---------- */
-  .bottom { display: grid; grid-template-columns: 1fr 1.25fr; gap: 7px; margin-top: 7px; }
-  .panel { background: #fff; border-radius: 3px; padding: 7px 10px; }
-  .panel h3 { font-size: 13px; letter-spacing: .6px; color: #0d4a3f; margin-bottom: 5px; }
-  .reg { display: grid; grid-template-columns: 92px 1fr 22px; align-items: center; font-size: 12px; height: 17px; }
-  .reg .b { height: 10px; border-radius: 2px; }
-  .reg span:last-child { text-align: right; font-weight: 700; }
-  .figs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 3px; }
-  .fig { display: flex; align-items: baseline; gap: 7px; font-size: 11px; color: #3c4643; line-height: 13px; }
-  .fig b { font-family: Georgia, serif; font-size: 20px; color: #1c2321; min-width: 74px; line-height: 22px; }
-  .fig b.red { color: #b32030; }
-  .foot { margin-top: 7px; background: #fbe9e7; border-radius: 3px; font-size: 11.5px; padding: 5px 10px; color: #3c4643; }
-  .foot b { color: #b32030; letter-spacing: .4px; }
+  .bottom { display: grid; grid-template-columns: 330px 1fr 1fr; gap: 7px; margin-top: 7px; }
+  .panel { background: #fff; border: 1px solid #e2ddd2; border-radius: 3px; padding: 4px 8px; height: 156px; }
+  .panel h3 { font-size: 11.5px; letter-spacing: .6px; color: #14233c; margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .panel h3 span { font-weight: 400; color: #6b7280; letter-spacing: 0; font-size: 10px; }
+  .panel.dark { background: #14233c; border-color: #14233c; color: #fff; }
+  .panel.dark h3 { color: #f3c64b; }
+  .fig { display: flex; align-items: baseline; gap: 8px; font-size: 10.5px; color: #c9d2e3; line-height: 12px; height: 23px; }
+  .fig b { font-family: Georgia, serif; font-size: 19px; color: #fff; min-width: 80px; line-height: 21px; }
+  .fig b.y { color: #f3c64b; }
+  .dc { font-size: 10.5px; line-height: 13.6px; color: #3c4351; }
+  .dc b { color: #a61e2d; }
+  .dc .h { font-weight: 700; color: #14233c; font-size: 10.5px; display: block; margin-top: 2px; }
+  .legend { margin-top: 4px; font-size: 9.5px; color: #4a5160; line-height: 13px; }
+  .legend i { font-style: normal; font-weight: 700; color: #fff; padding: 0 3px; border-radius: 2px; font-size: 8.5px; }
 </style>
 </head>
 <body>
 
-<div class="mast">
-  <div class="kicker">40 STORIES · 6 REGIONS · ALL REPORTED ON FRIDAY 27 NOVEMBER 2026 · RANKED 1 (MOST IMPORTANT) TO 40</div>
-  <div class="date">FRIDAY 27 NOVEMBER 2026</div>
-  <div class="dek">US disables a ship running its Iran blockade · China's stocks surge most in two years · Germany passes its 2027 budget</div>
+<div class="topbar"><span>THE WORLD'S NEWS IN ONE PICTURE</span><span>40 STORIES · 6 REGIONS · EVERY ONE FROM FRIDAY 27 NOVEMBER 2026</span></div>
+<div class="date">Friday 27 November 2026</div>
+<div class="dek">US disables a ship running its Iran blockade · China's stocks soar most in two years · NZ coalition a seat short</div>
+<div class="chips">
+  <span class="chip bg-eu">EUROPE 15</span><span class="chip bg-am">AMERICAS 9</span><span class="chip bg-as">ASIA-PACIFIC 5</span><span class="chip bg-me">MIDDLE EAST 4</span><span class="chip bg-af">AFRICA 3</span><span class="chip bg-gl">GLOBAL 4</span>
+</div>
+<div class="timeline">
+  <b class="lab">FRIDAY IN UTC</b>
+  <span class="t">01:00</span>NZ official count released<span class="dot">●</span>
+  <span class="t">07:00</span>Shanghai close: +3.7%<span class="dot">●</span>
+  <span class="t">13:20</span>Bundestag votes the 2027 budget<span class="dot">●</span>
+  <span class="t">18:00</span>Wall St closes a half-day session higher
 </div>
 
 <div class="wrap">
@@ -82,93 +103,90 @@
 <div class="row big">
 
   <div class="card">
-    <svg class="art" viewBox="0 0 250 92" preserveAspectRatio="xMidYMid slice">
-      <rect width="250" height="92" fill="#18374f"/>
-      <rect y="62" width="250" height="30" fill="#1f5a7a"/>
-      <path d="M0 66 Q20 62 40 66 T80 66 T120 66 T160 66 T200 66 T250 66" stroke="#4d8db0" stroke-width="2" fill="none"/>
-      <!-- cargo ship -->
-      <path d="M118 60 L218 60 L208 74 L126 74 Z" fill="#c9cfd4"/>
-      <rect x="140" y="48" width="18" height="12" fill="#b7432f"/><rect x="160" y="48" width="18" height="12" fill="#2f7d63"/><rect x="180" y="48" width="18" height="12" fill="#d6a236"/>
-      <rect x="200" y="40" width="12" height="20" fill="#e6e9eb"/>
-      <!-- smoke at stern -->
-      <circle cx="212" cy="32" r="6" fill="#55606a"/><circle cx="220" cy="24" r="8" fill="#6c7780"/><circle cx="230" cy="14" r="9" fill="#87919a"/>
-      <path d="M206 62 l6 -10 l5 9 l5 -7 l3 10 Z" fill="#f08a24"/>
-      <!-- aircraft -->
-      <path d="M40 22 L84 18 L92 14 L96 18 L90 22 L96 26 L92 30 L84 26 Z" fill="#dfe5ea"/>
-      <path d="M58 21 L50 8 L56 8 L70 20 Z M58 23 L50 36 L56 36 L70 24 Z" fill="#dfe5ea"/>
-      <line x1="100" y1="22" x2="196" y2="54" stroke="#f3c64b" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="10" y="86" font-family="Arial" font-size="11" font-weight="700" fill="#cfe6f2">GULF OF OMAN</text>
+    <svg class="art" viewBox="0 0 250 96" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset="1" stop-color="#fbe3c2"/></linearGradient></defs>
+      <rect width="250" height="96" fill="url(#sky1)"/>
+      <rect y="64" width="250" height="32" fill="#2f6f8f"/>
+      <path d="M0 68 Q15 64 30 68 T60 68 T90 68 T120 68 T150 68 T180 68 T210 68 T250 68" stroke="#7fb3cc" stroke-width="2" fill="none"/>
+      <path d="M96 62 L222 62 L210 78 L106 78 Z" fill="#3b3f46"/>
+      <rect x="112" y="48" width="20" height="14" fill="#b7432f"/><rect x="134" y="48" width="20" height="14" fill="#2f7d63"/><rect x="156" y="48" width="20" height="14" fill="#d6a236"/><rect x="123" y="36" width="20" height="12" fill="#2456b8"/><rect x="145" y="36" width="20" height="12" fill="#b7432f"/>
+      <rect x="196" y="38" width="16" height="24" fill="#e6e9eb"/><rect x="199" y="42" width="10" height="4" fill="#5b6b7a"/>
+      <circle cx="214" cy="30" r="7" fill="#4b525a"/><circle cx="222" cy="20" r="9" fill="#5f666e"/><circle cx="234" cy="10" r="10" fill="#7c838a"/>
+      <path d="M204 64 l7 -12 l5 10 l6 -8 l3 12 Z" fill="#f08a24"/>
+      <path d="M22 22 L66 18 L74 14 L78 18 L72 22 L78 26 L74 30 L66 26 Z" fill="#33404f"/>
+      <path d="M40 21 L32 8 L38 8 L52 20 Z M40 23 L32 36 L38 36 L52 24 Z" fill="#33404f"/>
+      <rect x="8" y="80" width="80" height="13" rx="2" fill="#a61e2d"/>
+      <text x="13" y="90" font-family="Arial" font-size="9.5" font-weight="700" fill="#fff">SHIP DISABLED</text>
     </svg>
-    <div class="num me">1</div>
+    <div class="num me">1</div><div class="how o">OFFICIAL</div>
     <div class="txt">
-      <div class="tag me">United States · Iran</div>
+      <div class="tag me">Gulf of Oman · Iran war</div>
       <div class="hed">US disables ship trying to run Iran blockade</div>
-      <div class="sub">Pacific Archer hit in the Gulf of Oman; Tehran vows to break the blockade</div>
-      <div class="src">Source: US military · Reuters</div>
+      <div class="sub">A strike disabled the Pacific Archer, out of Bandar Abbas; crew unhurt. Tehran vows to break the blockade.</div>
+      <div class="src">US military · Reuters · AP</div>
     </div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 0 250 92" preserveAspectRatio="xMidYMid slice">
-      <rect width="250" height="92" fill="#a3212b"/>
-      <g fill="#e8737a">
-        <rect x="128" y="70" width="10" height="16"/><rect x="142" y="66" width="10" height="20"/><rect x="156" y="70" width="10" height="16"/>
-        <rect x="170" y="62" width="10" height="24"/><rect x="184" y="56" width="10" height="30"/>
-      </g>
-      <rect x="198" y="34" width="10" height="52" fill="#f3c64b"/><rect x="212" y="24" width="10" height="62" fill="#f3c64b"/>
-      <path d="M128 66 L170 56 L190 48 L230 14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M220 10 L238 8 L234 26 Z" fill="#fff"/>
-      <text x="40" y="36" font-family="Arial" font-size="28" font-weight="700" fill="#fff">+3.7%</text>
-      <text x="12" y="58" font-family="Arial" font-size="10.5" font-weight="700" fill="#ffd9dc">SHANGHAI INDEX</text>
-      <text x="12" y="80" font-family="Arial" font-size="13" font-weight="700" fill="#f3c64b">CHINEXT +11.6%</text>
+    <svg class="art" viewBox="0 0 250 96" preserveAspectRatio="xMidYMid slice">
+      <rect width="250" height="96" fill="#1b2a44"/>
+      <g stroke="#2c3e5e" stroke-width="1"><line x1="0" y1="24" x2="250" y2="24"/><line x1="0" y1="48" x2="250" y2="48"/><line x1="0" y1="72" x2="250" y2="72"/></g>
+      <g fill="#c9353f"><rect x="112" y="62" width="7" height="14"/><rect x="122" y="66" width="7" height="12"/><rect x="132" y="64" width="7" height="14"/></g>
+      <g fill="#2fbf71"><rect x="136" y="58" width="7" height="14"/><rect x="148" y="52" width="7" height="16"/><rect x="160" y="46" width="7" height="16"/><rect x="172" y="38" width="7" height="18"/><rect x="184" y="30" width="7" height="18"/><rect x="196" y="22" width="7" height="18"/></g>
+      <path d="M112 70 L140 64 L170 46 L214 14" stroke="#f3c64b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M206 8 L226 6 L220 26 Z" fill="#f3c64b"/>
+      <text x="40" y="34" font-family="Arial" font-size="27" font-weight="700" fill="#fff">+3.7%</text>
+      <text x="12" y="54" font-family="Arial" font-size="10" font-weight="700" fill="#9fb2d3">SHANGHAI COMPOSITE</text>
+      <text x="12" y="72" font-family="Arial" font-size="12" font-weight="700" fill="#2fbf71">CHINEXT +11.6%</text>
     </svg>
-    <div class="num as">2</div>
+    <div class="num as">2</div><div class="how o">OFFICIAL</div>
     <div class="txt">
-      <div class="tag as">China · Markets</div>
+      <div class="tag as">Shanghai · Markets</div>
       <div class="hed">China's stocks surge most in two years</div>
-      <div class="sub">Rally after State Council tells state-backed funds to steady the market</div>
-      <div class="src">Source: Xinhua · Global Times</div>
+      <div class="sub">Shares soar after a State Council meeting tells state-backed funds to steady the market; the Shenzhen index jumps 7.2%.</div>
+      <div class="src">State Council via Xinhua · Global Times</div>
     </div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 0 250 92" preserveAspectRatio="xMidYMid slice">
-      <rect width="250" height="92" fill="#dde6f2"/>
-      <rect x="110" y="6" width="30" height="6" fill="#111"/><rect x="110" y="12" width="30" height="6" fill="#d11"/><rect x="110" y="18" width="30" height="6" fill="#f2c200"/>
-      <path d="M62 44 L125 28 L188 44 Z" fill="#6f7f92"/>
-      <rect x="66" y="44" width="118" height="6" fill="#7d8ca0"/>
-      <g fill="#8e9cae"><rect x="74" y="52" width="8" height="28"/><rect x="92" y="52" width="8" height="28"/><rect x="110" y="52" width="8" height="28"/><rect x="132" y="52" width="8" height="28"/><rect x="150" y="52" width="8" height="28"/><rect x="168" y="52" width="8" height="28"/></g>
-      <rect x="60" y="80" width="130" height="7" fill="#6f7f92"/>
-      <text x="200" y="74" font-family="Georgia" font-size="34" font-weight="700" fill="#2456b8">€</text>
-      <text x="12" y="70" font-family="Arial" font-size="15" font-weight="700" fill="#2456b8">2027</text>
-    </svg>
-    <div class="num eu">3</div>
-    <div class="txt">
-      <div class="tag eu">Germany · Budget</div>
-      <div class="hed">Parliament passes €556bn 2027 budget</div>
-      <div class="sub">Includes €123bn of new borrowing and about €110bn for defence</div>
-      <div class="src">Source: Bundestag · German government</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <svg class="art" viewBox="0 0 250 92" preserveAspectRatio="xMidYMid slice">
-      <rect width="250" height="92" fill="#e4f1f0"/>
-      <!-- 130-seat hemicycle drawn as rows of dots -->
+    <svg class="art" viewBox="0 0 250 96" preserveAspectRatio="xMidYMid slice">
+      <rect width="250" height="96" fill="#e3eef5"/>
       <g id="hemi"></g>
-      <line x1="125" y1="12" x2="125" y2="84" stroke="#1c2321" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <text x="10" y="50" font-family="Arial" font-size="11" font-weight="700" fill="#1f5f9e">COALITION</text>
-      <text x="10" y="76" font-family="Georgia" font-size="26" font-weight="700" fill="#1f5f9e">65</text>
-      <text x="186" y="50" font-family="Arial" font-size="11" font-weight="700" fill="#b32030">THE REST</text>
-      <text x="212" y="76" font-family="Georgia" font-size="26" font-weight="700" fill="#b32030">65</text>
-      <text x="96" y="90" font-family="Arial" font-size="10" font-weight="700" fill="#1c2321">66 NEEDED</text>
+      <line x1="125" y1="20" x2="125" y2="92" stroke="#1a1f2b" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="10" y="40" font-family="Arial" font-size="10" font-weight="700" fill="#1f5f9e">COALITION</text>
+      <text x="10" y="68" font-family="Georgia" font-size="28" font-weight="700" fill="#1f5f9e">65</text>
+      <text x="196" y="40" font-family="Arial" font-size="10" font-weight="700" fill="#b32030">THE REST</text>
+      <text x="206" y="68" font-family="Georgia" font-size="28" font-weight="700" fill="#b32030">65</text>
+      <rect x="92" y="4" width="66" height="14" rx="2" fill="#14233c"/>
+      <text x="98" y="15" font-family="Arial" font-size="9.5" font-weight="700" fill="#f3c64b">66 NEEDED</text>
     </svg>
-    <div class="num gl">4</div>
+    <div class="num gl">3</div><div class="how o">OFFICIAL</div>
     <div class="txt">
-      <div class="tag gl">New Zealand · Election</div>
-      <div class="hed">Final count leaves coalition one seat short</div>
-      <div class="sub">Luxon's bloc wins 65 of 130 seats; Opportunity party holds the balance</div>
-      <div class="src">Source: Electoral Commission · ABC</div>
+      <div class="tag gl">Wellington · Election</div>
+      <div class="hed">Final count leaves Luxon one seat short</div>
+      <div class="sub">National, ACT and NZ First hold 65 of 130 seats after special votes; the Opportunity party's 7 MPs now hold the balance.</div>
+      <div class="src">Electoral Commission · ABC</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <svg class="art" viewBox="0 0 250 96" preserveAspectRatio="xMidYMid slice">
+      <rect width="250" height="96" fill="#dde6f2"/>
+      <path d="M86 30 Q125 4 164 30 Z" fill="#9fb8d6" stroke="#6f86a6" stroke-width="2"/>
+      <rect x="70" y="30" width="110" height="7" fill="#6f7f92"/>
+      <g fill="#8e9cae"><rect x="76" y="38" width="8" height="34"/><rect x="92" y="38" width="8" height="34"/><rect x="108" y="38" width="8" height="34"/><rect x="134" y="38" width="8" height="34"/><rect x="150" y="38" width="8" height="34"/><rect x="166" y="38" width="8" height="34"/></g>
+      <rect x="64" y="72" width="122" height="8" fill="#6f7f92"/><rect x="56" y="80" width="138" height="8" fill="#5c6b7e"/>
+      <rect x="114" y="10" width="22" height="4" fill="#111"/><rect x="114" y="14" width="22" height="4" fill="#d11"/><rect x="114" y="18" width="22" height="4" fill="#f2c200"/>
+      <rect x="196" y="12" width="46" height="30" rx="3" fill="#2456b8"/>
+      <text x="219" y="34" text-anchor="middle" font-family="Georgia" font-size="22" font-weight="700" fill="#fff">€</text>
+      <text x="12" y="60" font-family="Georgia" font-size="22" font-weight="700" fill="#2456b8">2027</text>
+    </svg>
+    <div class="num eu">4</div><div class="how o">OFFICIAL</div>
+    <div class="txt">
+      <div class="tag eu">Berlin · Budget</div>
+      <div class="hed">Bundestag passes €556bn 2027 budget</div>
+      <div class="sub">€555.9bn of spending, with €123bn of new borrowing and about €110bn for defence.</div>
+      <div class="src">Bundestag · German government</div>
     </div>
   </div>
 </div>
@@ -177,71 +195,79 @@
 <div class="row mid">
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#1d3f8f"/>
-      <g fill="#f3c64b"><circle cx="82" cy="8" r="2.4"/><circle cx="96" cy="12" r="2.4"/><circle cx="101" cy="26" r="2.4"/><circle cx="96" cy="40" r="2.4"/><circle cx="82" cy="44" r="2.4"/><circle cx="68" cy="40" r="2.4"/><circle cx="63" cy="26" r="2.4"/><circle cx="68" cy="12" r="2.4"/></g>
-      <path d="M118 14 L146 40 M146 14 L118 40" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#16213a"/>
+      <g fill="#2c3a58"><rect x="0" y="30" width="22" height="27"/><rect x="24" y="22" width="18" height="35"/><rect x="44" y="34" width="20" height="23"/><rect x="66" y="26" width="16" height="31"/><rect x="84" y="36" width="24" height="21"/><rect x="110" y="28" width="18" height="29"/><rect x="130" y="34" width="35" height="23"/></g>
+      <g fill="#e9eef6"><path d="M96 4 l14 4 l-14 4 l4 -4 Z"/><path d="M120 12 l14 4 l-14 4 l4 -4 Z"/><path d="M140 0 l14 4 l-14 4 l4 -4 Z"/></g>
+      <path d="M44 34 l5 -10 l4 8 l5 -7 l3 9 Z" fill="#f08a24"/>
+      <line x1="4" y1="50" x2="160" y2="50" stroke="#f3c64b" stroke-width="2" stroke-dasharray="6 3"/>
     </svg>
-    <div class="num eu">5</div>
-    <div class="txt"><div class="tag eu">European Union</div><div class="hed">EU budget summit ends with no deal</div><div class="sub">Split over €45bn Ukraine loan and a US tech tax</div></div>
+    <div class="num eu">5</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag eu">Ukraine · War</div><div class="hed">Russian drones hit rail and power</div><div class="sub">Overnight barrage strikes energy and railways in several regions</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="33" fill="#2b6cc4"/><rect y="26" width="165" height="33" fill="#f2c94c"/>
-      <path d="M30 30 L110 30 L102 42 L38 42 Z" fill="#3b3b3b"/>
-      <rect x="50" y="22" width="40" height="8" fill="#7a5a2a"/>
-      <rect x="120" y="8" width="3" height="36" fill="#fff"/><path d="M123 8 L150 14 L123 20 Z" fill="#fff"/>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#e9eef3"/>
+      <path d="M56 22 L82 10 L108 22 Z" fill="#6f7f92"/>
+      <g fill="#8e9cae"><rect x="60" y="24" width="6" height="22"/><rect x="72" y="24" width="6" height="22"/><rect x="86" y="24" width="6" height="22"/><rect x="98" y="24" width="6" height="22"/></g>
+      <rect x="54" y="46" width="56" height="6" fill="#6f7f92"/>
+      <path d="M8 46 L26 38 L40 40 L52 26" stroke="#1f8048" stroke-width="3" fill="none"/>
+      <path d="M114 40 L130 30 L142 32 L158 10" stroke="#1f8048" stroke-width="3" fill="none"/>
+      <path d="M152 6 L162 6 L160 16 Z" fill="#1f8048"/>
     </svg>
-    <div class="num eu">6</div>
-    <div class="txt"><div class="tag eu">Ukraine · War</div><div class="hed">Kyiv proposes Black Sea ceasefire</div><div class="sub">To shield grain ships after attacks near Odesa</div></div>
+    <div class="num am">6</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag am">New York · Markets</div><div class="hed">Wall St rallies in a half-day</div><div class="sub">S&amp;P 500 +1.6%, Nasdaq +2.3% as tech rebounds</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#d8ece9"/>
-      <rect x="22" y="14" width="40" height="26" fill="#c85b12"/><rect x="28" y="20" width="28" height="4" fill="#fff"/><rect x="28" y="28" width="20" height="4" fill="#fff"/>
-      <text x="74" y="34" font-family="Georgia" font-size="22" font-weight="700" fill="#2a8a8a">20%</text>
-      <path d="M128 12 L148 12 L148 32 Z" fill="#2a8a8a"/><path d="M124 18 L144 36" stroke="#2a8a8a" stroke-width="5"/>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#d8ece9"/>
+      <g><rect x="16" y="12" width="40" height="28" fill="#c85b12"/><rect x="22" y="18" width="28" height="4" fill="#fff"/><rect x="22" y="26" width="20" height="4" fill="#fff"/></g>
+      <rect x="60" y="20" width="34" height="20" rx="3" fill="#14233c"/>
+      <text x="77" y="35" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#f3c64b">20%</text>
+      <path d="M104 28 L150 28" stroke="#b32030" stroke-width="4"/><path d="M146 20 L158 28 L146 36 Z" fill="#b32030"/>
+      <text x="100" y="16" font-family="Arial" font-size="9" font-weight="700" fill="#2a8a8a">14 TARGETED</text>
     </svg>
-    <div class="num gl">7</div>
-    <div class="txt"><div class="tag gl">World · Trade</div><div class="hed">Major economies reject US tariff case</div><div class="sub">14 economies targeted; China faces a 20% tariff</div></div>
+    <div class="num gl">7</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag gl">World · Trade</div><div class="hed">Big economies reject US tariff case</div><div class="sub">14 economies targeted; China faces a 20% duty</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#efe6f5"/>
-      <path d="M50 18 L82 6 L114 18 Z" fill="#7a3fb0"/>
-      <g fill="#9b6cc6"><rect x="56" y="20" width="6" height="22"/><rect x="70" y="20" width="6" height="22"/><rect x="88" y="20" width="6" height="22"/><rect x="102" y="20" width="6" height="22"/></g>
-      <rect x="48" y="42" width="68" height="6" fill="#7a3fb0"/>
-      <text x="124" y="34" font-family="Georgia" font-size="15" font-weight="700" fill="#7a3fb0">6–1</text>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#e2f2e7"/>
+      <circle cx="52" cy="26" r="13" fill="#1f8048"/>
+      <g stroke="#1f8048" stroke-width="3"><line x1="52" y1="6" x2="52" y2="46"/><line x1="32" y1="26" x2="72" y2="26"/><line x1="38" y1="12" x2="66" y2="40"/><line x1="66" y1="12" x2="38" y2="40"/></g>
+      <circle cx="52" cy="26" r="6" fill="#e2f2e7"/>
+      <text x="82" y="32" font-family="Georgia" font-size="18" font-weight="700" fill="#1f8048">12,021</text>
     </svg>
-    <div class="num am">8</div>
-    <div class="txt"><div class="tag am">Canada · Court</div><div class="hed">Top court largely upholds Bill 21</div><div class="sub">Quebec's ban on religious symbols at work, 6–1</div></div>
-  </div>
-
-  <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#e2f2e7"/>
-      <circle cx="58" cy="26" r="14" fill="#1f8048"/>
-      <g stroke="#1f8048" stroke-width="3"><line x1="58" y1="6" x2="58" y2="46"/><line x1="38" y1="26" x2="78" y2="26"/><line x1="44" y1="12" x2="72" y2="40"/><line x1="72" y1="12" x2="44" y2="40"/></g>
-      <circle cx="58" cy="26" r="7" fill="#e2f2e7"/>
-      <text x="88" y="33" font-family="Georgia" font-size="18" font-weight="700" fill="#1f8048">12,021</text>
-    </svg>
-    <div class="num af">9</div>
+    <div class="num af">8</div><div class="how o">OFFICIAL</div>
     <div class="txt"><div class="tag af">DR Congo · Health</div><div class="hed">Ebola cases pass 12,000</div><div class="sub">5,904 dead; fighting hampers the response</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#f3e5d8"/>
-      <rect x="50" y="16" width="64" height="30" fill="#fff"/>
-      <rect x="76" y="20" width="12" height="22" fill="#d6262b"/><rect x="71" y="25" width="22" height="12" fill="#d6262b"/>
-      <circle cx="122" cy="14" r="7" fill="#6c6c6c"/><circle cx="132" cy="8" r="6" fill="#8a8a8a"/>
-      <path d="M14 46 L26 34 L38 46 Z M128 46 L140 36 L152 46 Z" fill="#b08a5a"/>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#efe6f5"/>
+      <path d="M44 18 L78 4 L112 18 Z" fill="#7a3fb0"/>
+      <g fill="#9b6cc6"><rect x="50" y="20" width="7" height="24"/><rect x="65" y="20" width="7" height="24"/><rect x="84" y="20" width="7" height="24"/><rect x="99" y="20" width="7" height="24"/></g>
+      <rect x="42" y="44" width="72" height="7" fill="#7a3fb0"/>
+      <rect x="120" y="14" width="34" height="20" rx="3" fill="#14233c"/>
+      <text x="137" y="29" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="700" fill="#f3c64b">6–1</text>
     </svg>
-    <div class="num me">10</div>
-    <div class="txt"><div class="tag me">Gaza</div><div class="hed">Israeli strike kills two MSF guards</div><div class="sub">Strike hit a clinic run by the medical charity</div></div>
+    <div class="num am">9</div><div class="how o">OFFICIAL</div>
+    <div class="txt"><div class="tag am">Ottawa · Court</div><div class="hed">Top court largely upholds Bill 21</div><div class="sub">Quebec's ban on religious symbols at work, 6–1</div></div>
+  </div>
+
+  <div class="card">
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#f3e5d8"/>
+      <rect x="46" y="16" width="64" height="32" fill="#fff" stroke="#d9c6b0"/>
+      <rect x="72" y="20" width="12" height="24" fill="#d6262b"/><rect x="66" y="26" width="24" height="12" fill="#d6262b"/>
+      <circle cx="118" cy="12" r="8" fill="#6c6c6c"/><circle cx="130" cy="4" r="7" fill="#8a8a8a"/>
+      <path d="M8 48 L22 34 L36 48 Z M128 48 L142 36 L156 48 Z" fill="#b08a5a"/>
+    </svg>
+    <div class="num me">10</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag me">Gaza City · War</div><div class="hed">Strike on MSF clinic kills 2 guards</div><div class="sub">Medical charity's watchmen killed in Israeli strike</div></div>
   </div>
 </div>
 
@@ -249,141 +275,153 @@
 <div class="row mid">
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#f1e7da"/>
-      <rect x="64" y="10" width="40" height="14" rx="2" fill="#6a3f1f" transform="rotate(-20 84 17)"/>
-      <rect x="82" y="20" width="6" height="26" fill="#8a5a33" transform="rotate(-20 84 17)"/>
-      <rect x="50" y="40" width="44" height="6" fill="#6a3f1f"/>
-      <text x="110" y="36" font-family="Georgia" font-size="16" font-weight="700" fill="#1f8048">123</text>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#f1e7da"/>
+      <rect x="58" y="8" width="40" height="14" rx="2" fill="#6a3f1f" transform="rotate(-20 78 15)"/>
+      <rect x="76" y="18" width="6" height="26" fill="#8a5a33" transform="rotate(-20 78 15)"/>
+      <rect x="44" y="44" width="48" height="7" fill="#6a3f1f"/>
+      <rect x="108" y="14" width="44" height="22" rx="3" fill="#a61e2d"/>
+      <text x="130" y="30" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#fff">GUILTY</text>
     </svg>
-    <div class="num af">11</div>
-    <div class="txt"><div class="tag af">Kenya · Court</div><div class="hed">Cult leader guilty over 123 more deaths</div><div class="sub">Paul Mackenzie, of the Shakahola starvation cult</div></div>
+    <div class="num af">11</div><div class="how o">OFFICIAL</div>
+    <div class="txt"><div class="tag af">Kenya · Justice</div><div class="hed">Cult leader guilty over 123 deaths</div><div class="sub">Paul Mackenzie, of the Shakahola starvation cult</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#e1e8f5"/>
-      <rect x="56" y="20" width="52" height="28" fill="#2456b8"/>
-      <rect x="70" y="6" width="24" height="18" fill="#fff" stroke="#9aa6b8"/>
-      <rect x="64" y="20" width="36" height="3" fill="#163a80"/>
-      <text x="64" y="40" font-family="Arial" font-size="10" font-weight="700" fill="#fff">27 DEC</text>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#c7d9e6"/>
+      <rect y="34" width="165" height="23" fill="#4f7a96"/>
+      <path d="M20 34 Q30 22 60 22 L130 22 Q146 22 150 34 Z" fill="#2b2f36"/>
+      <rect x="76" y="8" width="22" height="16" rx="3" fill="#2b2f36"/>
+      <path d="M150 28 l10 -6 l0 12 Z" fill="#2b2f36"/>
+      <rect x="10" y="40" width="58" height="12" rx="2" fill="#14233c"/>
+      <text x="14" y="49" font-family="Arial" font-size="8.5" font-weight="700" fill="#f3c64b">ZIRCON MISSILES</text>
     </svg>
-    <div class="num eu">12</div>
-    <div class="txt"><div class="tag eu">Serbia</div><div class="hed">Students name a presidential pick</div><div class="sub">Radomir Saičić to run in the 27 Dec vote</div></div>
+    <div class="num eu">12</div><div class="how o">OFFICIAL</div>
+    <div class="txt"><div class="tag eu">Russia · Defence</div><div class="hed">Putin commissions a Zircon sub</div><div class="sub">Nuclear boat Perm is first built to carry them</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#20315a"/>
-      <circle cx="70" cy="30" r="12" fill="#e9eef6"/><circle cx="86" cy="24" r="15" fill="#e9eef6"/><circle cx="102" cy="31" r="11" fill="#e9eef6"/><rect x="60" y="30" width="52" height="12" fill="#e9eef6"/>
-      <rect x="79" y="27" width="14" height="11" rx="2" fill="#b32030"/><path d="M82 27 v-4 a4 4 0 0 1 8 0 v4" stroke="#b32030" stroke-width="2.4" fill="none"/>
-      <text x="124" y="18" font-family="Arial" font-size="9" font-weight="700" fill="#cfd9ee">USAF</text>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#e1e8f5"/>
+      <rect x="52" y="20" width="56" height="30" fill="#2456b8"/>
+      <rect x="66" y="4" width="28" height="20" fill="#fff" stroke="#9aa6b8"/>
+      <rect x="60" y="20" width="40" height="3" fill="#163a80"/>
+      <text x="80" y="40" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="#fff">27 DEC</text>
     </svg>
-    <div class="num am">13</div>
-    <div class="txt"><div class="tag am">United States · Cyber</div><div class="hed">Hackers breach Air Force cloud</div><div class="sub">Sensitive military data may have been exposed</div></div>
+    <div class="num eu">13</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag eu">Belgrade · Politics</div><div class="hed">Students name a presidential pick</div><div class="sub">Radomir Saičić to run in the 27 Dec vote</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#fdf1d8"/>
-      <path d="M58 46 C40 40 44 22 58 12 C58 24 66 24 66 18 C76 26 78 40 58 46 Z" fill="#f08a24"/>
-      <path d="M58 44 C50 40 52 32 58 26 C60 34 64 34 64 30 C68 36 66 42 58 44 Z" fill="#f3c64b"/>
-      <text x="84" y="35" font-family="Georgia" font-size="20" font-weight="700" fill="#2456b8">+26%</text>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#20315a"/>
+      <circle cx="66" cy="30" r="12" fill="#e9eef6"/><circle cx="82" cy="22" r="15" fill="#e9eef6"/><circle cx="98" cy="30" r="11" fill="#e9eef6"/><rect x="56" y="30" width="52" height="12" fill="#e9eef6"/>
+      <rect x="75" y="25" width="14" height="11" rx="2" fill="#b32030"/><path d="M78 25 v-4 a4 4 0 0 1 8 0 v4" stroke="#b32030" stroke-width="2.4" fill="none"/>
+      <text x="116" y="16" font-family="Arial" font-size="9" font-weight="700" fill="#cfd9ee">USAF</text>
     </svg>
-    <div class="num eu">14</div>
-    <div class="txt"><div class="tag eu">Britain · Energy</div><div class="hed">Energy bills to rise 26% in January</div><div class="sub">After a gas price surge tied to the Iran war</div></div>
+    <div class="num am">14</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag am">Washington · Cyber</div><div class="hed">Hackers breach Air Force cloud</div><div class="sub">Sensitive military data may have been exposed</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#e7ecef"/>
-      <g fill="#5f6f7a"><rect x="48" y="16" width="70" height="30"/></g>
-      <g fill="#a7d3e8"><rect x="54" y="22" width="12" height="6"/><rect x="72" y="22" width="12" height="6"/><rect x="90" y="22" width="12" height="6"/><rect x="54" y="34" width="12" height="6"/><rect x="72" y="34" width="12" height="6"/><rect x="90" y="34" width="12" height="6"/></g>
-      <rect x="40" y="44" width="86" height="4" fill="#f3c64b"/>
-      <circle cx="128" cy="16" r="10" fill="#b32030"/><rect x="122" y="14" width="12" height="4" fill="#fff"/>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#fdf1d8"/>
+      <path d="M54 48 C36 42 40 22 54 10 C54 24 62 24 62 18 C72 26 74 42 54 48 Z" fill="#f08a24"/>
+      <path d="M54 46 C46 42 48 32 54 26 C56 34 60 34 60 30 C64 36 62 44 54 46 Z" fill="#f3c64b"/>
+      <text x="80" y="35" font-family="Georgia" font-size="20" font-weight="700" fill="#2456b8">+26%</text>
     </svg>
-    <div class="num eu">15</div>
-    <div class="txt"><div class="tag eu">Belgium · Tech</div><div class="hed">Google told to halt data-centre work</div><div class="sub">Changes to its permit lacked approval</div></div>
+    <div class="num eu">15</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag eu">London · Energy</div><div class="hed">UK energy bills to rise 26%</div><div class="sub">From January, after a gas surge tied to the Iran war</div></div>
   </div>
 
   <div class="card">
-    <svg class="art" viewBox="0 -7 165 66" preserveAspectRatio="xMidYMid slice">
-      <rect y="-7" width="165" height="66" fill="#dde5ee"/>
-      <path d="M30 30 L110 26 L124 18 L130 22 L122 30 L130 38 L124 42 L110 34 Z" fill="#33475b"/>
-      <path d="M64 28 L54 10 L62 10 L82 28 Z M64 32 L54 48 L62 48 L82 32 Z" fill="#33475b"/>
-      <path d="M134 10 L154 40 M154 10 L134 40" stroke="#b32030" stroke-width="4" stroke-linecap="round"/>
+    <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
+      <rect y="-5" width="165" height="62" fill="#f7e9cf"/>
+      <rect x="50" y="22" width="60" height="30" fill="#c8102e"/>
+      <rect x="56" y="18" width="48" height="5" fill="#8a0b20"/>
+      <rect x="68" y="2" width="24" height="22" fill="#fff" stroke="#b9a98a"/>
+      <rect x="72" y="8" width="16" height="2" fill="#999"/><rect x="72" y="13" width="12" height="2" fill="#999"/>
+      <text x="80" y="42" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="#ffc400">29 NOV</text>
     </svg>
-    <div class="num eu">16</div>
-    <div class="txt"><div class="tag eu">Norway · Aviation</div><div class="hed">Norse Atlantic files for bankruptcy</div><div class="sub">Blames a jet-fuel price spike; flights halted</div></div>
+    <div class="num eu">16</div><div class="how r">REPORTED</div>
+    <div class="txt"><div class="tag eu">Madrid · Election</div><div class="hed">Spain's campaign ends</div><div class="sub">Sánchez seeks to defy the polls in Sunday's vote</div></div>
   </div>
 </div>
 
 <!-- ======== 17 - 40 ======== -->
 <div class="bar"><b>17–40</b> · MORE NEWS FROM FRIDAY 27 NOVEMBER 2026</div>
 <div class="list">
-  <div class="li"><i class="bg-me">17</i><em class="me">KUWAIT</em>Italy, Kuwait blame Iran for deadly drone</div>
-  <div class="li"><i class="bg-me">18</i><em class="me">YEMEN</em>Houthis say strike killed 11, incl. children</div>
-  <div class="li"><i class="bg-am">19</i><em class="am">COSTA RICA</em>Bars UN rapporteur Albanese</div>
-  <div class="li"><i class="bg-eu">20</i><em class="eu">SPAIN</em>8 found dead on migrant boat off Canaries</div>
-  <div class="li"><i class="bg-gl">21</i><em class="gl">UN</em>Sea-trade growth to stall at 0% in 2026</div>
-  <div class="li"><i class="bg-eu">22</i><em class="eu">GERMANY</em>SAP weighs 10,000+ job cuts</div>
-  <div class="li"><i class="bg-eu">23</i><em class="eu">BRITAIN</em>100,000 ex-troops contacted on recall</div>
-  <div class="li"><i class="bg-am">24</i><em class="am">US</em>CIA waterboarded more detainees, files show</div>
+  <div class="li"><i class="bg-eu">17</i><em class="eu">UKRAINE</em>Kyiv offers Black Sea ceasefire for grain</div>
+  <div class="li"><i class="bg-me">18</i><em class="me">YEMEN</em>Houthis say strike killed 11, incl. children<s>CLAIM</s></div>
+  <div class="li"><i class="bg-eu">19</i><em class="eu">BRITAIN</em>Cyber incident shuts benefit websites</div>
+  <div class="li"><i class="bg-eu">20</i><em class="eu">BELGIUM</em>Google told to halt data-centre work</div>
+  <div class="li"><i class="bg-eu">21</i><em class="eu">NORWAY</em>Norse Atlantic files for bankruptcy</div>
+  <div class="li"><i class="bg-as">22</i><em class="as">JAPAN</em>Tokyo core inflation reaches 2.9%</div>
+  <div class="li"><i class="bg-as">23</i><em class="as">S. KOREA</em>Returns six North Koreans found adrift</div>
+  <div class="li"><i class="bg-af">24</i><em class="af">SUDAN</em>RSF raids kill 14 in Darfur<s>CLAIM</s></div>
 
-  <div class="li"><i class="bg-am">25</i><em class="am">PUERTO RICO</em>Thousands protest record power rates</div>
-  <div class="li"><i class="bg-eu">26</i><em class="eu">SPAIN</em>Capsized diesel tanker to be towed off Ibiza</div>
-  <div class="li"><i class="bg-am">27</i><em class="am">CANADA</em>290,000 sign petition against US envoy</div>
-  <div class="li"><i class="bg-as">28</i><em class="as">PAKISTAN</em>Hosts talks with Saudi Arabia, Turkey</div>
-  <div class="li"><i class="bg-me">29</i><em class="me">GAZA</em>One in eight children stunted, study finds</div>
-  <div class="li"><i class="bg-am">30</i><em class="am">US</em>Study: most Black Friday deals no cheaper</div>
-  <div class="li"><i class="bg-am">31</i><em class="am">US</em>Trump warns contractors over House probes</div>
-  <div class="li"><i class="bg-eu">32</i><em class="eu">ESTONIA</em>Plans to shut road crossings to Russia</div>
+  <div class="li"><i class="bg-am">25</i><em class="am">COSTA RICA</em>Bars UN rapporteur Albanese</div>
+  <div class="li"><i class="bg-eu">26</i><em class="eu">SPAIN</em>8 found dead on migrant boat off Canaries</div>
+  <div class="li"><i class="bg-gl">27</i><em class="gl">UN</em>Hunger set to deepen in 16 hotspots</div>
+  <div class="li"><i class="bg-eu">28</i><em class="eu">GERMANY</em>SAP weighs 10,000+ job cuts</div>
+  <div class="li"><i class="bg-gl">29</i><em class="gl">UN</em>Sea-trade growth to stall at 0% in 2026</div>
+  <div class="li"><i class="bg-eu">30</i><em class="eu">BRITAIN</em>100,000 ex-troops contacted on recall</div>
+  <div class="li"><i class="bg-am">31</i><em class="am">US</em>CIA waterboarded more detainees, files show</div>
+  <div class="li"><i class="bg-am">32</i><em class="am">PUERTO RICO</em>Thousands protest record power rates</div>
 
-  <div class="li"><i class="bg-am">33</i><em class="am">US</em>NIH studies link glyphosate to cancer</div>
-  <div class="li"><i class="bg-eu">34</i><em class="eu">BRITAIN</em>"The Com" cybercrime member jailed</div>
-  <div class="li"><i class="bg-as">35</i><em class="as">SOUTH ASIA</em>Millions of wives lack marital-rape law</div>
-  <div class="li"><i class="bg-am">36</i><em class="am">US</em>AI shopping agents hit retailer roadblocks</div>
-  <div class="li"><i class="bg-am">37</i><em class="am">US</em>Trump due at TSMC's Phoenix chip plant</div>
-  <div class="li"><i class="bg-eu">38</i><em class="eu">FOOTBALL</em>Nottingham Forest beat Chelsea 3–2</div>
-  <div class="li"><i class="bg-eu">39</i><em class="eu">FOOTBALL</em>Man United extend Fernandes to 2028</div>
+  <div class="li"><i class="bg-am">33</i><em class="am">CANADA</em>290,000 sign petition against US envoy</div>
+  <div class="li"><i class="bg-as">34</i><em class="as">PAKISTAN</em>Hosts Saudi, Turkish defence-pact talks</div>
+  <div class="li"><i class="bg-me">35</i><em class="me">GAZA</em>One in eight children stunted, study finds</div>
+  <div class="li"><i class="bg-am">36</i><em class="am">US</em>NIH studies link glyphosate to cancer</div>
+  <div class="li"><i class="bg-eu">37</i><em class="eu">SPAIN</em>Capsized diesel tanker to be towed off Ibiza</div>
+  <div class="li"><i class="bg-gl">38</i><em class="gl">SKATING</em>Malinin sets 114.81 short-program record</div>
+  <div class="li"><i class="bg-eu">39</i><em class="eu">FOOTBALL</em>Nottingham Forest beat Chelsea 3–2</div>
   <div class="li"><i class="bg-am">40</i><em class="am">NFL</em>Steelers beat Broncos on Black Friday</div>
 </div>
 
 <!-- ======== bottom ======== -->
 <div class="bottom">
   <div class="panel">
-    <h3>WHERE IT HAPPENED</h3>
-    <div class="reg"><span class="eu"><b>Europe</b></span><span class="b bg-eu" style="width:100%"></span><span>15</span></div>
-    <div class="reg"><span class="am"><b>Americas</b></span><span class="b bg-am" style="width:80%"></span><span>12</span></div>
-    <div class="reg"><span class="me"><b>Middle East</b></span><span class="b bg-me" style="width:33%"></span><span>5</span></div>
-    <div class="reg"><span class="as"><b>Asia-Pacific</b></span><span class="b bg-as" style="width:27%"></span><span>4</span></div>
-    <div class="reg"><span class="af"><b>Africa</b></span><span class="b bg-af" style="width:13%"></span><span>2</span></div>
-    <div class="reg"><span class="gl"><b>Global</b></span><span class="b bg-gl" style="width:13%"></span><span>2</span></div>
+    <h3>WHERE IT HAPPENED <span>pins = stories 1–16 (7: worldwide)</span></h3>
+    <svg id="map" width="312" height="128" viewBox="0 0 360 141"></svg>
+  </div>
+  <div class="panel dark">
+    <h3>THE DAY IN NUMBERS</h3>
+    <div class="fig"><b class="y">+11.6%</b>China's ChiNext index in one day (2)</div>
+    <div class="fig"><b>65 of 130</b>NZ coalition seats; 66 needed (3)</div>
+    <div class="fig"><b class="y">€123bn</b>new German borrowing in 2027 (4)</div>
+    <div class="fig"><b>12,021</b>Ebola cases in DR Congo (8)</div>
+    <div class="fig"><b class="y">+26%</b>UK energy bills from January (15)</div>
   </div>
   <div class="panel">
-    <h3>THE DAY'S KEY FIGURES</h3>
-    <div class="figs">
-      <div class="fig"><b class="red">+11.6%</b>China's ChiNext index in one day (2)</div>
-      <div class="fig"><b>€556bn</b>Germany's 2027 budget (3)</div>
-      <div class="fig"><b>65/130</b>NZ coalition's seats, 66 needed (4)</div>
-      <div class="fig"><b class="red">12,021</b>Ebola cases in DR Congo (9)</div>
-      <div class="fig"><b>15th</b>ship the US has disabled under its blockade (1)</div>
-      <div class="fig"><b class="red">+26%</b>UK energy bills from January (14)</div>
+    <h3>DATE CHECK</h3>
+    <div class="dc">
+      <span class="h">Left out, from Thursday 26 November:</span>
+      Kuwait drone kills 2 Italians <b>Thu 26</b> · EU budget summit fails <b>Thu 26</b> · De Cos picked for ECB <b>Thu 26</b> · Niger outpost attack <b>Thu 26</b> · Cairo tanker fire <b>Thu 26</b>
+      <span class="h">Left out, not yet happened:</span>
+      Victoria votes <b>Sat 28</b> · Russian drones kill 9 <b>Sat 28</b> · Spain votes <b>Sun 29</b>
     </div>
+    <div class="legend"><i style="background:#1f7a45">OFFICIAL</i> authority · <i style="background:#2456b8">REPORTED</i> named outlets · <i style="background:#c85b12">CLAIM</i> unverified</div>
   </div>
 </div>
-
-<div class="foot"><b>NOT INCLUDED</b>&nbsp; Earlier news: ECB pick De Cos, Niger outpost attack, Cairo tanker fire (Thu 26) &nbsp;·&nbsp; Later news: Russian drones kill 9 in Ukraine (Sat 28)</div>
 
 </div>
 
 <script>
-  // New Zealand's 130 seats as a hemicycle: coalition 65 on the left in blue, the other 65 on the right in red.
+  const ns = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(ns, name);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    parent.appendChild(e);
+    return e;
+  }
+
+  // New Zealand's 130 seats as a hemicycle: the coalition's 65 on the left, the other 65 on the right.
   (function () {
     const g = document.getElementById('hemi');
-    const ns = 'http://www.w3.org/2000/svg';
-    const cx = 125, cy = 84, rows = [26, 32, 38, 44, 50, 56];
-    const per = [14, 18, 21, 24, 26, 27];
+    const cx = 125, cy = 92, rows = [24, 30, 36, 42, 48, 54, 60];
+    const per = [11, 14, 16, 19, 21, 24, 25];
     const seats = [];
     rows.forEach((r, i) => {
       for (let k = 0; k < per[i]; k++) {
@@ -392,14 +430,44 @@
       }
     });
     seats.sort((p, q) => q.a - p.a);
-    seats.forEach((s, n) => {
-      const c = document.createElementNS(ns, 'circle');
-      c.setAttribute('cx', s.x.toFixed(2));
-      c.setAttribute('cy', s.y.toFixed(2));
-      c.setAttribute('r', '2.3');
-      c.setAttribute('fill', n < 65 ? '#1f5f9e' : '#c9353f');
-      g.appendChild(c);
-    });
+    seats.forEach((s, n) => el('circle', { cx: s.x.toFixed(2), cy: s.y.toFixed(2), r: 2.2, fill: n < 65 ? '#1f5f9e' : '#c9353f' }, g));
+  })();
+
+  // A simple world map (equirectangular, longitude -180..180, latitude 80..-61) with a pin for each pictured story.
+  (function () {
+    const svg = document.getElementById('map');
+    const X = (lon) => lon + 180;
+    const Y = (lat) => 80 - lat;
+    el('rect', { x: 0, y: 0, width: 360, height: 141, fill: '#dbe8f1' }, svg);
+    const land = [
+      [[-168,65],[-140,70],[-95,72],[-80,64],[-62,58],[-55,50],[-66,44],[-76,35],[-81,25],[-90,29],[-97,26],[-97,19],[-88,16],[-80,8],[-84,11],[-92,15],[-105,20],[-112,30],[-118,33],[-124,40],[-125,48],[-135,58],[-150,60],[-165,60]],
+      [[-80,8],[-62,11],[-50,1],[-35,-6],[-39,-14],[-41,-23],[-55,-35],[-65,-42],[-68,-54],[-74,-50],[-73,-38],[-71,-18],[-81,-5]],
+      [[-55,60],[-42,60],[-20,70],[-22,80],[-60,80],[-72,77]],
+      [[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[8,58],[5,62],[14,68],[25,71],[40,68],[42,46],[30,46],[28,41],[23,37],[20,40],[14,41],[16,38],[12,44],[3,43],[-5,36]],
+      [[-6,50],[2,51],[0,53],[-3,58],[-6,56]],
+      [[-17,21],[-16,28],[-10,30],[-5,36],[10,37],[11,33],[20,31],[32,31],[34,28],[43,12],[51,12],[42,-2],[40,-15],[35,-25],[27,-34],[19,-35],[13,-20],[12,-5],[9,4],[-8,5],[-15,11]],
+      [[28,41],[36,37],[35,31],[43,13],[52,15],[59,22],[57,26],[62,25],[67,24],[72,20],[77,8],[80,15],[88,22],[92,22],[98,16],[100,3],[104,1],[106,10],[109,20],[118,24],[122,30],[121,38],[126,40],[130,42],[136,46],[142,52],[140,58],[156,60],[162,60],[180,66],[180,72],[140,74],[110,77],[70,73],[50,69],[42,66],[42,46]],
+      [[130,32],[135,34],[141,36],[142,40],[145,44],[141,43],[139,38],[133,34]],
+      [[95,5],[106,-6],[115,-8],[125,-9],[141,-9],[134,-3],[120,1],[110,2],[100,1]],
+      [[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-18],[153,-26],[150,-37],[146,-39],[138,-35],[132,-32],[124,-34],[115,-34]],
+      [[172,-34],[178,-38],[175,-42],[170,-46],[167,-46],[172,-41]],
+    ];
+    for (const poly of land) el('polygon', { points: poly.map(([lo, la]) => `${X(lo)},${Y(la)}`).join(' '), fill: '#f4f1ea', stroke: '#b8c4cf', 'stroke-width': 0.6 }, svg);
+    const pins = [
+      [1, 58, 24, 'me'], [2, 121, 31, 'as'], [3, 175, -41, 'gl'], [4, 13, 52, 'eu'], [5, 31, 50, 'eu'],
+      [6, -74, 41, 'am'], [8, 30, 1, 'af'], [9, -75, 45, 'am'], [10, 34, 31, 'me'], [11, 40, -3, 'af'],
+      [12, 40, 64, 'eu'], [13, 21, 44, 'eu'], [14, -77, 38, 'am'], [15, 0, 51, 'eu'], [16, -4, 40, 'eu'],
+    ];
+    const colour = { eu: '#2456b8', me: '#c85b12', as: '#b32030', af: '#1f8048', am: '#7a3fb0', gl: '#2a8a8a' };
+    // nudge pins that would sit on top of each other
+    const nudge = { 4: [3, -4], 15: [-5, -3], 13: [4, 4], 16: [-6, 4], 5: [7, 0], 9: [-6, -5], 6: [6, -2], 14: [2, 6], 12: [0, -3] };
+    for (const [n, lon, lat, r] of pins) {
+      const [dx, dy] = nudge[n] ?? [0, 0];
+      const x = X(lon) + dx, y = Y(lat) + dy;
+      el('circle', { cx: x, cy: y, r: 6.2, fill: colour[r], stroke: '#fff', 'stroke-width': 1.2 }, svg);
+      const t = el('text', { x, y: y + 2.9, 'text-anchor': 'middle', 'font-family': 'Arial', 'font-size': 7.5, 'font-weight': 700, fill: '#fff' }, svg);
+      t.textContent = String(n);
+    }
   })();
 </script>
 </body>
