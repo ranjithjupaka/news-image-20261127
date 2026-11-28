@@ -163,9 +163,9 @@
       <path d="M210 24 L230 22 L224 42 Z" fill="#f3c64b"/>
       <rect x="176" y="5" width="108" height="19" rx="2" fill="#a61e2d"/>
       <text x="230" y="19.5" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#fff">SHANGHAI</text>
-      <text x="0" y="50" font-family="Arial" font-size="34" font-weight="700" fill="#fff">+3.7%</text>
-      <text x="0" y="70" font-family="Arial" font-size="11" font-weight="700" fill="#9fb2d3">SHANGHAI INDEX</text>
-      <text x="0" y="92" font-family="Arial" font-size="15" font-weight="700" fill="#2fbf71">CHINEXT +11.6%</text>
+      <text x="-16" y="56" font-family="Arial" font-size="34" font-weight="700" fill="#fff">+3.7%</text>
+      <text x="-16" y="72" font-family="Arial" font-size="11" font-weight="700" fill="#9fb2d3">SHANGHAI INDEX</text>
+      <text x="-16" y="93" font-family="Arial" font-size="15" font-weight="700" fill="#2fbf71">CHINEXT +11.6%</text>
     </svg>
     <div class="num as">2</div><div class="how o">OFFICIAL</div>
     <div class="txt">
@@ -504,12 +504,12 @@
     }
 
     // the whole world: Europe's pins are left to the inset, with a box marking where it is
-    const world = frame(0, 0, 332, 112, -170, 190, 75, -50, 4.6, 6.5, { 13: [-3, -4], 7: [4, 1], 1: [4, 3], 9: [2, -5], 11: [-7, -1], 3: [-2, -3] }, [1, 2, 3, 7, 9, 10, 11, 13, 14]);
+    const world = frame(0, 0, 332, 112, -170, 190, 75, -50, 4.6, 6.5, { 13: [-3, -4], 7: [4, 1], 1: [4, 3], 9: [3, -4], 11: [-3, 6], 3: [-2, -3] }, [1, 2, 3, 7, 9, 10, 11, 13, 14]);
     el('rect', { x: world.X(-12), y: world.Y(66), width: world.X(46) - world.X(-12), height: world.Y(34) - world.Y(66), fill: 'none', stroke: '#14233c', 'stroke-width': 0.9, 'stroke-dasharray': '2 1.5' });
     // the inset: Europe and the Middle East, zoomed
     const ix = 4, iy = 58, iw = 100, ih = 50;
     el('line', { x1: world.X(-12), y1: world.Y(34), x2: ix + iw, y2: iy, stroke: '#14233c', 'stroke-width': 0.6, 'stroke-dasharray': '2 1.5' });
-    frame(ix, iy, iw, ih, -12, 46, 66, 34, 4.4, 6.2, { 4: [3, -1], 5: [-2, 2], 12: [-3, -2] }, [4, 5, 6, 12, 15]);
+    frame(ix, iy, iw, ih, -12, 46, 66, 34, 4.4, 6.2, { 4: [4, -2], 5: [3, 5], 12: [-6, -3], 15: [-5, 5] }, [4, 5, 6, 12, 15]);
     el('rect', { x: ix + 1, y: iy + 1, width: 52, height: 9, fill: '#fff', opacity: 0.85 });
     const lab = el('text', { x: ix + 3, y: iy + 8, 'font-family': 'Arial', 'font-size': 6.5, 'font-weight': 700, fill: '#14233c' });
     lab.textContent = 'EUROPE, ZOOMED';
