@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261127/ranjithjupaka/news-image-20261127/rank.svg)](https://make.fun/bounty/news-image-20261127/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
 [![reward](https://make.fun/badge/news-image-20261127/ranjithjupaka/news-image-20261127/reward.svg)](https://make.fun/bounty/news-image-20261127?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
 
-One picture of the world's news on Friday 27 November 2026: 40 stories ranked by importance, the top 16 drawn as illustrated cards with how each was sourced, a UTC timeline, a map, the day in numbers and a date check of what was left out. The page is written in HTML (`render/page.html`) and rendered to `entry.png` by headless Chrome (`node render/build.mjs`); `main.ts` copies the picture to `/output/entry.png`.
+One picture of the world's news on Friday 27 November 2026: 34 stories ranked by importance, the top 16 drawn as illustrated cards with how each was sourced, a UTC timeline, a map, the day in numbers and a date check of what was left out. The page is written in HTML (`render/page.html`) and rendered to `entry.png` by headless Chrome (`node render/build.mjs`); `main.ts` copies the picture to `/output/entry.png`.
 
 ## Run it
 
