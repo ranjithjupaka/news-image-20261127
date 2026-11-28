@@ -67,7 +67,7 @@
   .li s { text-decoration: none; font-size: 8.5px; font-weight: 700; color: #fff; background: #c85b12; padding: 0 3px; border-radius: 2px; margin-left: 3px; vertical-align: 1px; }
 
   /* ---------- bottom ---------- */
-  .bottom { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 7px; margin-top: 6px; }
+  .bottom { display: grid; grid-template-columns: 350px 1fr 1fr; gap: 7px; margin-top: 6px; }
   .panel { background: #fff; border: 1px solid #e2ddd2; border-radius: 3px; padding: 4px 8px; height: 132px; }
   .panel h3 { font-size: 11.5px; letter-spacing: .6px; color: #14233c; margin-bottom: 3px; display: flex; justify-content: space-between; }
   .panel h3 span { font-weight: 400; color: #6b7280; letter-spacing: 0; font-size: 10px; }
@@ -92,7 +92,7 @@
 <div class="date">Friday 27 November 2026</div>
 <div class="dek">US disables a ship running its Iran blockade · China's stocks soar most in two years · NZ coalition a seat short</div>
 <div class="chips">
-  <span class="chip bg-eu">EUROPE 15</span><span class="chip bg-am">AMERICAS 9</span><span class="chip bg-as">ASIA-PACIFIC 7</span><span class="chip bg-me">MIDDLE EAST 4</span><span class="chip bg-af">AFRICA 3</span><span class="chip bg-gl">GLOBAL 2</span>
+  <span class="chip bg-eu">EUROPE 14</span><span class="chip bg-am">AMERICAS 11</span><span class="chip bg-as">ASIA-PACIFIC 5</span><span class="chip bg-me">MIDDLE EAST 5</span><span class="chip bg-af">AFRICA 3</span><span class="chip bg-gl">GLOBAL 2</span>
 </div>
 <div class="timeline">
   <b class="lab">FRIDAY IN UTC</b>
@@ -245,11 +245,12 @@
   <div class="card">
     <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
       <rect y="-5" width="165" height="62" fill="#d8ece9"/>
-      <g><rect x="16" y="12" width="40" height="28" fill="#c85b12"/><rect x="22" y="18" width="28" height="4" fill="#fff"/><rect x="22" y="26" width="20" height="4" fill="#fff"/></g>
-      <rect x="60" y="20" width="34" height="20" rx="3" fill="#14233c"/>
-      <text x="77" y="35" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#f3c64b">20%</text>
-      <path d="M104 28 L150 28" stroke="#b32030" stroke-width="4"/><path d="M146 20 L158 28 L146 36 Z" fill="#b32030"/>
-      <text x="100" y="16" font-family="Arial" font-size="9" font-weight="700" fill="#2a8a8a">14 TARGETED</text>
+      <rect y="40" width="165" height="17" fill="#4f7a96"/>
+      <path d="M20 40 L140 40 L132 52 L28 52 Z" fill="#33404f"/>
+      <g><rect x="34" y="28" width="22" height="12" fill="#c85b12"/><rect x="58" y="28" width="22" height="12" fill="#2456b8"/><rect x="82" y="28" width="22" height="12" fill="#2a8a8a"/><rect x="46" y="16" width="22" height="12" fill="#b32030"/><rect x="70" y="16" width="22" height="12" fill="#c85b12"/></g>
+      <g transform="rotate(-12 124 26)"><rect x="104" y="16" width="44" height="18" rx="2" fill="none" stroke="#b32030" stroke-width="2.4"/><text x="126" y="29" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#b32030">TARIFF</text></g>
+      <rect x="98" y="-2" width="62" height="13" rx="2" fill="#14233c"/>
+      <text x="129" y="7.5" text-anchor="middle" font-family="Arial" font-size="8.5" font-weight="700" fill="#f3c64b">14 ECONOMIES</text>
     </svg>
     <div class="num gl">7</div><div class="how r">REPORTED</div>
     <div class="txt"><div class="tag gl">World · Trade</div><div class="hed">Big economies reject US tariff case</div><div class="sub">14 economies targeted; China faces a 20% duty</div></div>
@@ -258,10 +259,13 @@
   <div class="card">
     <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
       <rect y="-5" width="165" height="62" fill="#e2f2e7"/>
-      <circle cx="52" cy="26" r="13" fill="#1f8048"/>
-      <g stroke="#1f8048" stroke-width="3"><line x1="52" y1="6" x2="52" y2="46"/><line x1="32" y1="26" x2="72" y2="26"/><line x1="38" y1="12" x2="66" y2="40"/><line x1="66" y1="12" x2="38" y2="40"/></g>
-      <circle cx="52" cy="26" r="6" fill="#e2f2e7"/>
-      <text x="82" y="32" font-family="Georgia" font-size="18" font-weight="700" fill="#1f8048">12,021</text>
+      <path d="M24 52 L24 22 L54 8 L84 22 L84 52 Z" fill="#fff" stroke="#9cc9ab" stroke-width="1.5"/>
+      <rect x="46" y="32" width="16" height="20" fill="#9cc9ab"/>
+      <rect x="48" y="14" width="12" height="12" fill="#d6262b"/><rect x="52" y="10" width="4" height="20" fill="#fff"/><rect x="44" y="18" width="20" height="4" fill="#fff"/>
+      <g stroke="#1f8048" stroke-width="2.5"><line x1="112" y1="14" x2="112" y2="40"/><line x1="99" y1="27" x2="125" y2="27"/><line x1="103" y1="18" x2="121" y2="36"/><line x1="121" y1="18" x2="103" y2="36"/></g>
+      <circle cx="112" cy="27" r="8" fill="#1f8048"/><circle cx="112" cy="27" r="3.5" fill="#e2f2e7"/>
+      <rect x="96" y="-2" width="66" height="13" rx="2" fill="#a61e2d"/>
+      <text x="129" y="7.5" text-anchor="middle" font-family="Arial" font-size="8.5" font-weight="700" fill="#fff">12,021 CASES</text>
     </svg>
     <div class="num af">8</div><div class="how o">OFFICIAL</div>
     <div class="txt"><div class="tag af">DR Congo · Health</div><div class="hed">Ebola cases pass 12,000</div><div class="sub">5,904 dead; fighting hampers the response</div></div>
@@ -282,14 +286,18 @@
 
   <div class="card">
     <svg class="art" viewBox="0 -5 165 62" preserveAspectRatio="xMidYMid slice">
-      <rect y="-5" width="165" height="62" fill="#f3e5d8"/>
-      <rect x="46" y="16" width="64" height="32" fill="#fff" stroke="#d9c6b0"/>
-      <rect x="72" y="20" width="12" height="24" fill="#d6262b"/><rect x="66" y="26" width="24" height="12" fill="#d6262b"/>
-      <circle cx="118" cy="12" r="8" fill="#6c6c6c"/><circle cx="130" cy="4" r="7" fill="#8a8a8a"/>
-      <path d="M8 48 L22 34 L36 48 Z M128 48 L142 36 L156 48 Z" fill="#b08a5a"/>
+      <rect y="-5" width="165" height="62" fill="#f6c48a"/>
+      <rect y="30" width="165" height="27" fill="#2f6f8f"/>
+      <path d="M30 30 L120 30 L112 42 L38 42 Z" fill="#3b3f46"/>
+      <rect x="44" y="24" width="60" height="6" fill="#7a2f2f"/><rect x="98" y="16" width="12" height="14" fill="#e6e9eb"/>
+      <path d="M56 32 l6 -14 l5 9 l7 -12 l5 10 l6 -9 l3 16 Z" fill="#f08a24"/>
+      <circle cx="74" cy="6" r="7" fill="#4b525a"/><circle cx="86" cy="0" r="8" fill="#6c737a"/>
+      <circle cx="140" cy="44" r="6" fill="#222"/><g stroke="#222" stroke-width="2"><line x1="140" y1="35" x2="140" y2="53"/><line x1="131" y1="44" x2="149" y2="44"/></g>
+      <rect x="110" y="-2" width="52" height="13" rx="2" fill="#14233c"/>
+      <text x="136" y="7.5" text-anchor="middle" font-family="Arial" font-size="8.5" font-weight="700" fill="#fff">HORMUZ</text>
     </svg>
-    <div class="num me">10</div><div class="how r">REPORTED</div>
-    <div class="txt"><div class="tag me">Gaza City · War</div><div class="hed">Strike on MSF clinic kills 2 guards</div><div class="sub">Medical charity's watchmen killed in Israeli strike</div></div>
+    <div class="num me">10</div><div class="how c">CLAIM</div>
+    <div class="txt"><div class="tag me">Hormuz · Iran war</div><div class="hed">Iran says a tanker hit its mine</div><div class="sub">Revolutionary Guard claim, not independently confirmed</div></div>
   </div>
 </div>
 
@@ -376,46 +384,38 @@
 <div class="bar"><b>17–40</b> · MORE NEWS FROM FRIDAY 27 NOVEMBER 2026</div>
 <div class="list">
   <div class="li"><i class="bg-eu">17</i><em class="eu">UKRAINE</em>Kyiv offers Black Sea ceasefire for grain</div>
-  <div class="li"><i class="bg-me">18</i><em class="me">YEMEN</em>Houthis say strike killed 11, incl. children<s>CLAIM</s></div>
-  <div class="li"><i class="bg-eu">19</i><em class="eu">BRITAIN</em>Cyber incident shuts benefit websites</div>
-  <div class="li"><i class="bg-eu">20</i><em class="eu">BELGIUM</em>Google told to halt data-centre work</div>
-  <div class="li"><i class="bg-eu">21</i><em class="eu">NORWAY</em>Norse Atlantic files for bankruptcy</div>
-  <div class="li"><i class="bg-as">22</i><em class="as">JAPAN</em>Tokyo core inflation reaches 2.9%</div>
-  <div class="li"><i class="bg-as">23</i><em class="as">S. KOREA</em>Returns six North Koreans found adrift</div>
-  <div class="li"><i class="bg-af">24</i><em class="af">SUDAN</em>RSF raids kill 14 in Darfur<s>CLAIM</s></div>
+  <div class="li"><i class="bg-me">18</i><em class="me">IRAQ</em>Trump backs PM's push for state control</div>
+  <div class="li"><i class="bg-me">19</i><em class="me">YEMEN</em>Houthis say strike killed 11, incl. children<s>CLAIM</s></div>
+  <div class="li"><i class="bg-af">20</i><em class="af">SUDAN</em>RSF raids kill 14 in Darfur, Kordofan<s>CLAIM</s></div>
+  <div class="li"><i class="bg-as">21</i><em class="as">INDONESIA</em>Flooded gold mine: 16 dead, 10 missing</div>
+  <div class="li"><i class="bg-am">22</i><em class="am">VENEZUELA</em>Rodríguez creates a drone command</div>
+  <div class="li"><i class="bg-eu">23</i><em class="eu">GERMANY</em>SAP weighs 10,000+ job cuts</div>
+  <div class="li"><i class="bg-eu">24</i><em class="eu">NORWAY</em>Norse Atlantic files for bankruptcy</div>
 
-  <div class="li"><i class="bg-am">25</i><em class="am">COSTA RICA</em>Bars UN rapporteur Albanese</div>
-  <div class="li"><i class="bg-eu">26</i><em class="eu">SPAIN</em>8 found dead on migrant boat off Canaries</div>
-  <div class="li"><i class="bg-as">27</i><em class="as">SOUTH ASIA</em>Millions of wives lack marital-rape law</div>
-  <div class="li"><i class="bg-eu">28</i><em class="eu">GERMANY</em>SAP weighs 10,000+ job cuts</div>
-  <div class="li"><i class="bg-gl">29</i><em class="gl">UN</em>Sea-trade growth to stall at 0% in 2026</div>
-  <div class="li"><i class="bg-eu">30</i><em class="eu">BRITAIN</em>100,000 ex-troops contacted on recall</div>
-  <div class="li"><i class="bg-am">31</i><em class="am">US</em>CIA waterboarded more detainees, files show</div>
-  <div class="li"><i class="bg-am">32</i><em class="am">PUERTO RICO</em>Thousands protest record power rates</div>
+  <div class="li"><i class="bg-eu">25</i><em class="eu">BELGIUM</em>Google told to halt data-centre work</div>
+  <div class="li"><i class="bg-gl">26</i><em class="gl">UN</em>Sea-trade growth to stall at 0% in 2026</div>
+  <div class="li"><i class="bg-eu">27</i><em class="eu">BRITAIN</em>100,000 ex-troops contacted on recall</div>
+  <div class="li"><i class="bg-am">28</i><em class="am">US</em>CIA waterboarded more detainees, files show</div>
+  <div class="li"><i class="bg-am">29</i><em class="am">US</em>Trump threatens contractors aiding probes</div>
+  <div class="li"><i class="bg-am">30</i><em class="am">COSTA RICA</em>Bars UN rapporteur Albanese</div>
+  <div class="li"><i class="bg-eu">31</i><em class="eu">SPAIN</em>8 found dead on migrant boat off Canaries</div>
+  <div class="li"><i class="bg-me">32</i><em class="me">GAZA</em>One in eight children stunted, study finds</div>
 
-  <div class="li"><i class="bg-am">33</i><em class="am">CANADA</em>290,000 sign petition against US envoy</div>
-  <div class="li"><i class="bg-as">34</i><em class="as">PAKISTAN</em>Hosts Saudi, Turkish defence-pact talks</div>
-  <div class="li"><i class="bg-me">35</i><em class="me">GAZA</em>One in eight children stunted, study finds</div>
-  <div class="li"><i class="bg-am">36</i><em class="am">US</em>NIH studies link glyphosate to cancer</div>
-  <div class="li"><i class="bg-eu">37</i><em class="eu">SPAIN</em>Capsized diesel tanker to be towed off Ibiza</div>
-  <div class="li"><i class="bg-as">38</i><em class="as">TOKYO</em>Malinin sets 114.81 short-program record</div>
-  <div class="li"><i class="bg-eu">39</i><em class="eu">FOOTBALL</em>Nottingham Forest beat Chelsea 3–2</div>
-  <div class="li"><i class="bg-am">40</i><em class="am">NFL</em>Steelers beat Broncos on Black Friday</div>
+  <div class="li"><i class="bg-as">33</i><em class="as">SOUTH ASIA</em>Millions of wives lack marital-rape law</div>
+  <div class="li"><i class="bg-am">34</i><em class="am">US</em>NIH studies link glyphosate to cancer</div>
+  <div class="li"><i class="bg-am">35</i><em class="am">CANADA</em>290,000 sign petition against US envoy</div>
+  <div class="li"><i class="bg-am">36</i><em class="am">US</em>Study: most Black Friday deals no cheaper</div>
+  <div class="li"><i class="bg-eu">37</i><em class="eu">BRITAIN</em>"The Com" cybercrime member jailed</div>
+  <div class="li"><i class="bg-eu">38</i><em class="eu">SPAIN</em>Capsized diesel tanker to be towed off Ibiza</div>
+  <div class="li"><i class="bg-am">39</i><em class="am">US</em>AI shopping agents hit retailer roadblocks</div>
+  <div class="li"><i class="bg-as">40</i><em class="as">TOKYO</em>Malinin skates a 114.81 world record</div>
 </div>
 
 <!-- ======== bottom ======== -->
 <div class="bottom">
   <div class="panel">
-    <h3>WHERE IT HAPPENED <span>stories 1–16</span></h3>
-    <div class="where">
-      <div><span class="r eu">EUROPE</span><i class="bg-eu">4</i>Berlin<i class="bg-eu">5</i>Ukraine<i class="bg-eu">12</i>Severodvinsk</div>
-      <div><span class="r eu"></span><i class="bg-eu">13</i>Belgrade<i class="bg-eu">15</i>London<i class="bg-eu">16</i>Madrid</div>
-      <div><span class="r am">AMERICAS</span><i class="bg-am">6</i>New York<i class="bg-am">9</i>Ottawa<i class="bg-am">14</i>Washington</div>
-      <div><span class="r as">ASIA-PACIFIC</span><i class="bg-as">2</i>Shanghai<i class="bg-gl">3</i>Wellington</div>
-      <div><span class="r me">MIDDLE EAST</span><i class="bg-me">1</i>Gulf of Oman<i class="bg-me">10</i>Gaza City</div>
-      <div><span class="r af">AFRICA</span><i class="bg-af">8</i>DR Congo<i class="bg-af">11</i>Kenya</div>
-      <div><span class="r gl">WORLDWIDE</span><i class="bg-gl">7</i>US tariffs on 14 economies</div>
-    </div>
+    <h3>WHERE IT HAPPENED <span>pins = stories 1–16 · 7 is worldwide</span></h3>
+    <svg id="map" width="332" height="112" viewBox="0 0 332 112"></svg>
   </div>
   <div class="panel dark">
     <h3>THE DAY IN NUMBERS</h3>
@@ -440,6 +440,92 @@
 </div>
 
 <script>
+  // World map, equirectangular. The main frame shows longitude -170..190 and latitude 75..-50; an inset in the
+  // South Pacific zooms on Europe and the Middle East, where most pins sit.
+  (function () {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.getElementById('map');
+    const el = (name, attrs, parent = svg) => {
+      const e = document.createElementNS(ns, name);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      parent.appendChild(e);
+      return e;
+    };
+    const land = [
+      // North America, Central America
+      [[-166,68],[-156,71],[-140,70],[-128,70],[-115,68],[-95,72],[-82,69],[-80,63],[-94,59],[-90,56],[-80,52],[-78,59],[-70,61],[-64,58],[-56,52],[-60,47],[-66,44],[-70,42],[-76,38],[-76,35],[-81,31],[-80,26],[-82,25],[-83,29],[-90,30],[-97,27],[-97,22],[-92,19],[-87,21],[-88,16],[-84,15],[-83,10],[-78,8],[-80,8],[-85,11],[-87,13],[-92,14],[-96,16],[-105,20],[-110,24],[-112,30],[-115,31],[-117,33],[-121,36],[-124,41],[-124,47],[-128,51],[-134,57],[-140,59],[-150,61],[-158,58],[-164,60],[-166,64]],
+      // Greenland
+      [[-73,78],[-60,82],[-30,83],[-20,80],[-20,72],[-30,68],[-42,60],[-50,64],[-55,70],[-66,76]],
+      // South America
+      [[-78,8],[-72,12],[-62,11],[-55,6],[-50,2],[-44,-2],[-35,-6],[-37,-12],[-40,-20],[-45,-24],[-49,-28],[-54,-34],[-58,-38],[-63,-42],[-66,-46],[-68,-52],[-72,-52],[-74,-46],[-73,-38],[-71,-30],[-70,-18],[-76,-14],[-81,-6],[-80,-1],[-77,4]],
+      // Europe
+      [[-9,37],[-9,43],[-2,43],[-1,46],[-4,48],[2,51],[5,53],[8,54],[9,57],[11,56],[13,55],[20,55],[21,57],[24,60],[29,60],[22,61],[22,65],[17,62],[18,59],[12,56],[10,59],[5,59],[5,62],[12,66],[18,70],[26,71],[31,70],[40,67],[44,68],[44,46],[40,45],[36,45],[30,46],[28,42],[26,41],[23,40],[24,37],[21,37],[19,42],[14,45],[13,44],[16,41],[18,40],[16,38],[12,42],[9,44],[6,43],[3,43],[0,39],[-2,37],[-5,36]],
+      // Britain, Ireland
+      [[-5,50],[1,51],[2,53],[-1,55],[-2,58],[-5,58],[-6,56],[-3,54],[-5,52]],
+      [[-10,52],[-6,52],[-6,55],[-8,55],[-10,54]],
+      // Africa
+      [[-17,21],[-16,24],[-13,28],[-10,30],[-9,33],[-6,36],[0,36],[10,37],[11,34],[15,32],[20,31],[25,32],[32,31],[34,28],[37,22],[39,16],[43,12],[51,12],[48,6],[42,-1],[40,-8],[40,-15],[35,-23],[33,-27],[27,-34],[20,-35],[18,-32],[15,-26],[12,-18],[13,-10],[12,-5],[9,0],[9,4],[5,5],[-2,5],[-8,4],[-12,7],[-15,11],[-17,14]],
+      // Madagascar
+      [[44,-16],[50,-15],[50,-22],[46,-25],[44,-22]],
+      // Asia, with Arabia, India and Southeast Asia
+      [[26,41],[30,41],[36,37],[35,33],[35,30],[39,22],[43,13],[45,13],[52,16],[57,19],[59,22],[57,24],[56,27],[52,25],[50,27],[48,30],[54,27],[57,27],[62,25],[67,25],[70,21],[73,17],[76,9],[78,8],[80,13],[80,16],[85,20],[87,22],[92,22],[94,17],[98,16],[98,8],[101,3],[104,1],[103,6],[101,13],[105,9],[109,12],[108,17],[106,20],[110,21],[117,23],[121,28],[122,31],[120,35],[121,37],[118,38],[122,40],[126,38],[127,35],[129,36],[129,41],[133,43],[138,46],[141,49],[141,53],[137,54],[140,59],[150,59],[156,58],[162,61],[170,60],[178,63],[180,66],[180,72],[160,70],[150,72],[140,73],[130,71],[115,74],[100,78],[90,76],[80,73],[70,73],[66,70],[58,70],[50,68],[44,68],[44,46],[48,42],[50,45],[53,47],[54,41],[52,37],[48,38],[45,41],[41,42],[36,41]],
+      // Sri Lanka, Japan, Taiwan
+      [[80,6],[82,7],[81,10],[79,9]],
+      [[130,31],[132,34],[135,34],[139,35],[141,38],[142,41],[141,43],[145,44],[142,45],[140,42],[140,39],[136,36],[133,35],[130,34]],
+      [[120,22],[122,25],[121,25],[120,23]],
+      // Indonesia, Philippines, New Guinea
+      [[95,5],[98,3],[104,-2],[106,-6],[101,-3],[97,1]],
+      [[106,-6],[114,-7],[114,-8],[106,-8]],
+      [[109,-1],[110,2],[117,6],[119,5],[117,1],[116,-3],[111,-3]],
+      [[119,-1],[121,1],[125,1],[121,-2],[123,-5],[120,-5]],
+      [[120,18],[122,18],[122,14],[124,13],[126,8],[124,7],[122,10],[120,14]],
+      [[131,-1],[138,-2],[146,-6],[150,-10],[142,-9],[138,-8],[134,-4]],
+      // Australia, New Zealand
+      [[114,-22],[117,-20],[122,-17],[126,-14],[130,-12],[136,-12],[137,-15],[140,-17],[142,-11],[145,-15],[146,-19],[150,-22],[153,-26],[153,-31],[150,-37],[146,-39],[141,-38],[138,-35],[136,-35],[132,-32],[124,-34],[118,-35],[115,-34],[114,-28]],
+      [[147,-41],[148,-43],[146,-43]],
+      [[172,-34],[175,-37],[178,-38],[176,-41],[174,-41],[173,-39]],
+      [[172,-41],[174,-41],[171,-44],[167,-46],[166,-45],[170,-42]],
+    ];
+    const pins = [
+      [1, 58, 24, 'me'], [2, 121, 31, 'as'], [3, 175, -41, 'gl'], [4, 13, 52, 'eu'], [5, 31, 50, 'eu'],
+      [6, -74, 41, 'am'], [8, 30, 1, 'af'], [9, -76, 45, 'am'], [10, 56, 27, 'me'], [11, 40, -3, 'af'],
+      [12, 40, 64, 'eu'], [13, 21, 45, 'eu'], [14, -77, 38, 'am'], [15, 0, 51, 'eu'], [16, -4, 40, 'eu'],
+    ];
+    const colour = { eu: '#2456b8', me: '#c85b12', as: '#b32030', af: '#1f8048', am: '#7a3fb0', gl: '#2a8a8a' };
+
+    function frame(x0, y0, w, h, lon0, lon1, lat0, lat1, pinR, fs, nudge, onlyIn) {
+      const sx = w / (lon1 - lon0), sy = h / (lat0 - lat1);
+      const X = (lon) => x0 + (lon - lon0) * sx, Y = (lat) => y0 + (lat0 - lat) * sy;
+      const id = 'clip' + x0;
+      const cp = el('clipPath', { id });
+      el('rect', { x: x0, y: y0, width: w, height: h }, cp);
+      const g = el('g', { 'clip-path': `url(#${id})` });
+      el('rect', { x: x0, y: y0, width: w, height: h, fill: '#d6e6f0' }, g);
+      for (const poly of land) el('polygon', { points: poly.map(([lo, la]) => `${X(lo).toFixed(1)},${Y(la).toFixed(1)}`).join(' '), fill: '#f6f3ec', stroke: '#aebccb', 'stroke-width': 0.5 }, g);
+      for (const [n, lon, lat, r] of pins) {
+        if (lon < lon0 || lon > lon1 || lat > lat0 || lat < lat1) continue;
+        if (onlyIn && !onlyIn.includes(n)) continue;
+        const [dx, dy] = nudge[n] ?? [0, 0];
+        const x = X(lon) + dx, y = Y(lat) + dy;
+        el('circle', { cx: x, cy: y, r: pinR, fill: colour[r], stroke: '#fff', 'stroke-width': 1.1 }, g);
+        const t = el('text', { x, y: y + fs * 0.36, 'text-anchor': 'middle', 'font-family': 'Arial', 'font-size': fs, 'font-weight': 700, fill: '#fff' }, g);
+        t.textContent = String(n);
+      }
+      el('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: '#8fa3b6', 'stroke-width': 0.8 });
+      return { X, Y };
+    }
+
+    // the whole world: Europe's pins are left to the inset, with a box marking where it is
+    const world = frame(0, 0, 332, 112, -170, 190, 75, -50, 4.6, 6.5, { 9: [-3, -4], 6: [4, -1], 14: [1, 4], 1: [3, 2], 10: [-3, -3] }, [1, 2, 3, 6, 8, 9, 10, 11, 14]);
+    el('rect', { x: world.X(-12), y: world.Y(66), width: world.X(46) - world.X(-12), height: world.Y(34) - world.Y(66), fill: 'none', stroke: '#14233c', 'stroke-width': 0.9, 'stroke-dasharray': '2 1.5' });
+    // the inset: Europe and the Middle East, zoomed
+    const ix = 4, iy = 58, iw = 100, ih = 50;
+    el('line', { x1: world.X(-12), y1: world.Y(34), x2: ix + iw, y2: iy, stroke: '#14233c', 'stroke-width': 0.6, 'stroke-dasharray': '2 1.5' });
+    frame(ix, iy, iw, ih, -12, 46, 66, 34, 4.4, 6.2, { 4: [0, -1], 15: [-1, 0], 13: [1, 1], 16: [0, 0], 5: [0, 0] }, [4, 5, 12, 13, 15, 16]);
+    const lab = el('text', { x: ix + 2, y: iy - 2, 'font-family': 'Arial', 'font-size': 6.5, 'font-weight': 700, fill: '#14233c' });
+    lab.textContent = 'EUROPE, ZOOMED';
+  })();
+
   // New Zealand's 130 seats as a hemicycle: the coalition's 65 on the left, the other 65 on the right.
   (function () {
     const ns = 'http://www.w3.org/2000/svg';
